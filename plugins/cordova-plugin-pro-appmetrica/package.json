@@ -1,0 +1,38 @@
+{
+  "name": "cordova-plugin-pro-appmetrica",
+  "version": "0.0.1",
+  "description": "The Cordova plugin that integrates the Yandex AppMetrica SDK for both Android and iOS.",
+  "cordova": {
+    "id": "cordova-plugin-pro-appmetrica",
+    "platforms": [
+      "android",
+      "ios"
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Chadori/Construct-Master-Collection.git"
+  },
+  "keywords": [
+    "construct-master-collection",
+    "appmetrica",
+    "sdk",
+    "yandex",
+    "construct-3",
+    "ecosystem:cordova",
+    "cordova-android",
+    "cordova-ios"
+  ],
+  "engines": [
+    {
+      "name": "cordova",
+      "version": ">=6.5.0"
+    }
+  ],
+  "author": "Chadori",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/Chadori/Construct-Master-Collection/issues"
+  },
+  "homepage": "https://github.com/Chadori/Construct-Master-Collection"
+}

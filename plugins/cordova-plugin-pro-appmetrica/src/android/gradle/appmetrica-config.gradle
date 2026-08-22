@@ -1,0 +1,30 @@
+// AppMetrica Gradle Plugin configuration for the app module.
+// cordova-android applies this file from app/build.gradle (PLUGIN GRADLE
+// EXTENSIONS block) via the gradleReference framework in plugin.xml.
+// The plugin classpath itself is added to the app module's buildscript by the
+// after_prepare hook.
+//
+// Docs: https://appmetrica.yandex.com/docs/en/sdk/android/analytics/android-gradle-plugin
+
+// The plugin only applies to com.android.application modules, which is the
+// app module where this file ends up.
+apply plugin: 'io.appmetrica.analytics'
+
+appmetrica {
+    // Cordova release builds are usually not obfuscated. Keep the mapping
+    // upload part disabled, otherwise release builds fail with
+    // "Code obfuscation is not enabled".
+    enable.set(false)
+
+    // No Post API key is available at the plugin level, so keep archives local
+    // instead of uploading them. Set postApiKey (and remove this line) to
+    // enable automatic uploads.
+    offline.set(true)
+
+    // Native crash monitoring: package SO files and collect NDK symbols.
+    // Reports are sent automatically on native app crashes when SO files are
+    // included.
+    ndk {
+        enable.set(true)
+    }
+}

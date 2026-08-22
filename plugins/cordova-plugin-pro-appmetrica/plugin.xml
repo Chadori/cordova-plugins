@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        xmlns:android="http://schemas.android.com/apk/res/android"
+
+    id="cordova-plugin-pro-appmetrica" version="0.0.1">
+
+    <name>AppMetrica SDK</name>
+    <description>The Cordova plugin that integrates the Yandex AppMetrica SDK for both Android and iOS.</description>
+    <license>MIT</license>
+
+    <keywords>cordova,android,ios,construct-master-collection,appmetrica, sdk, yandex, construct 3</keywords>
+    <repo>https://github.com/Chadori/Construct-Master-Collection.git</repo>
+    <issue>https://github.com/Chadori/Construct-Master-Collection/issues</issue>
+
+    <preference name="APPMETRICA_YANDEX_ANDROID_VERSION" default="8.1.0"/>
+    <preference name="APPMETRICA_YANDEX_ANDROID_GRADLE_PLUGIN_VERSION" default="2.1.0"/>
+    <preference name="APPMETRICA_YANDEX_IOS_VERSION" default="~> 6.2.0"/>
+
+    <hook type="before_plugin_add" src="hooks/before_plugin_add.js" />
+    <hook type="after_prepare" src="hooks/after_prepare.js" />
+
+    <engines>
+        <engine name="cordova" version=">=6.5.0"/>
+        <!-- The AppMetrica Gradle Plugin requires Gradle 7.4+ and AGP 7.2-8.13
+             (excluding 8.0.x), which matches cordova-android 13+. -->
+        <engine name="cordova-android" version=">=13.0.0"/>
+    </engines>
+
+    <js-module src="www/AppMetricaYandexSdk.js" name="AppMetricaYandexSdk">
+        <clobbers target="AppMetricaYandexSdk" />
+    </js-module>
+
+    <platform name="android">
+
+        <config-file target="AndroidManifest.xml" parent="/manifest">
+            <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+            <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+        </config-file>
+
+        <config-file target="AndroidManifest.xml" parent="/manifest/application">
+            <!-- singleTop is required so deeplinks reach onNewIntent() instead of creating
+                 a fresh activity instance. Host apps must merge their own <intent-filter>
+                 (and android:exported="true" on Android 12+) into this activity. -->
+            <activity android:name="com.chadorivirtual.chadori.mobile.appmetrica.AppMetricaYandexDeeplinkActivity"
+                      android:launchMode="singleTop" />
+        </config-file>
+
+        <config-file target="res/xml/config.xml" parent="/*">
+            <feature name="AppMetricaYandexSdk">
+                <param name="android-package" value="com.chadorivirtual.chadori.mobile.appmetrica.AppMetricaYandexSdk"/>
+            </feature>
+        </config-file>
+
+        <!-- AppMetrica Dependencies -->
+        <framework src="io.appmetrica.analytics:analytics:$APPMETRICA_YANDEX_ANDROID_VERSION" />
+
+        <!-- AppMetrica Gradle Plugin configuration, applied to the app module. -->
+        <framework src="src/android/gradle/appmetrica-config.gradle" custom="true" type="gradleReference" />
+
+        <!-- Android Source Files -->
+        <source-file src="src/android/AppMetricaYandexSdk.java" target-dir="src/com/chadorivirtual/chadori/mobile/appmetrica" />
+        <source-file src="src/android/AppMetricaYandexDeeplinkActivity.java" target-dir="src/com/chadorivirtual/chadori/mobile/appmetrica" />
+
+    </platform>
+
+    <platform name= "ios">
+
+        <config-file target="config.xml" parent="/*">
+            <feature name="AppMetricaYandexSdk">
+                <param name="ios-package" value="AppMetricaYandexSdk"/>
+            </feature>
+        </config-file>
+
+        <config-file target="config.xml" parent="/*">
+            <preference name="deployment-target" value="13.0"/>
+        </config-file>
+
+        <header-file src="src/ios/AppMetricaYandexSdk.h" />
+        <source-file src="src/ios/AppMetricaYandexSdk.m" />
+
+        <podspec>
+            <config>
+                <source url="https://cdn.cocoapods.org/"/>
+            </config>
+            <pods>
+                <pod name="AppMetricaAnalytics" spec="$APPMETRICA_YANDEX_IOS_VERSION"/>
+            </pods>
+        </podspec>
+
+    </platform>
+</plugin>

@@ -1,0 +1,13 @@
+// Project-level repositories for the AppMetrica SDK.
+// cordova-android (10+) applies this file from the project-level build.gradle
+// inside the buildscript and allprojects blocks, then calls `repositories repos`.
+// The after_prepare hook copies this file to platforms/android/.
+//
+// Docs: https://appmetrica.yandex.com/docs/en/sdk/android/analytics/android-gradle-plugin
+// The AppMetrica Gradle Plugin itself is resolved from Maven Central, so
+// mavenCentral() must stay in this list.
+
+ext.repos = {
+    google()
+    mavenCentral()
+}
