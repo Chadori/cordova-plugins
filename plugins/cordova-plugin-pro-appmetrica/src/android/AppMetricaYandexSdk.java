@@ -2088,7 +2088,7 @@ public class AppMetricaYandexSdk extends CordovaPlugin {
 	}
 
 	// AppMetrica's StartupParamsCallback.Result exposes uuid/deviceId/deviceIdHash/parameters as
-	// PUBLIC FIELDS (not getters) — confirmed against the real SDK AAR via javap. Read those directly;
+	// PUBLIC FIELDS (not getters) - confirmed against the real SDK AAR via javap. Read those directly;
 	// fall back to getter-reflection for any other/older SDK shape. Each StartupParamsItem inside the
 	// parameters map does expose getId()/getStatus()/getErrorDetails(), so that part reuses the same
 	// generic getter-based serializer.

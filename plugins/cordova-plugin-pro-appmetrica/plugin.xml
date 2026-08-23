@@ -2,7 +2,7 @@
 <plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
         xmlns:android="http://schemas.android.com/apk/res/android"
 
-    id="cordova-plugin-pro-appmetrica" version="0.0.1">
+    id="cordova-plugin-pro-appmetrica" version="0.0.2">
 
     <name>AppMetrica SDK</name>
     <description>The Cordova plugin that integrates the Yandex AppMetrica SDK for both Android and iOS.</description>

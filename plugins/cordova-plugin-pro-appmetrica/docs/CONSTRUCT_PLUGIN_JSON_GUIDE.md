@@ -1,6 +1,6 @@
 # Construct Plugin JSON Guide
 
-JSON construction reference for every action in the **Mobile AppMetrica** Construct 3 plugin. Paste these JSON strings directly into C3 event sheet action parameters.
+JSON construction reference for every action in the **Mobile AppMetrica** Construct 3 plugin. Paste these JSON strings into the C3 event sheet action parameters via variables or the JSON object.
 
 ---
 
@@ -1075,6 +1075,8 @@ deviceid, uuid, appmetrica_device_id_hash
 
 Whitespace around commas is ignored. Empty entries are filtered out.
 
+Fires the **On startup params loaded** trigger when the params resolve (read them with the `StartupParams` expression), or **On startup params error** on failure (read the description with the `StartupParamsError` expression).
+
 ### Action: **Get native availability report**
 
 No parameters. Fires the **On native availability report loaded** trigger. Read the result with the `NativeAvailabilityReport` expression.
@@ -1136,6 +1138,7 @@ No parameters. Fires the **On native availability report loaded** trigger. Read 
 | **Activate AppLovin MAX ad revenue reporting** | - | - |
 | **Activate payment revenue reporting** | - | - |
 | **Report ad revenue** | Ad Revenue JSON | Optional |
+| **Report AppLovin MAX ad revenue** | Ad Info JSON | Optional |
 | **Request deferred deeplink** | - | - |
 | **Request deferred deeplink parameters** | - | - |
 | **Set data sending enabled** | Boolean | - |

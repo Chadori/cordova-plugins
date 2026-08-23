@@ -15,8 +15,15 @@ The Cordova plugin that integrates the Yandex AppMetrica SDK for both Android an
 
 ## Change Log
 
-### 0.0.0 (April 19, 2026)
-- **Init**
+### 0.0.2 (August 24, 2026)
+- **Updated the documentation files**
+- Updated Construct 3 API documentation for the Mobile AppMetrica plugin, specifically for the following ACEs:
+  - Startup params
+  - Report AppLovin MAX ad revenue
+  - EventResponse() in the "General" category
 
 ### 0.0.1 (August 20, 2026)
 - **Initial release**
+
+### 0.0.0 (April 19, 2026)
+- **Init**

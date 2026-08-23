@@ -12,7 +12,7 @@ For JSON payload construction (Ecommerce, Revenue, User Profile, etc.), see [CON
 - **Category:** Monetisation
 - **Object type:** Single-global - add it once to your project (typically on your first/loading layout); it is not placed per-instance on a layout.
 - **Author:** Chadori (Construct Master Collection)
-- **Backing Cordova plugin:** `cordova-plugin-pro-appmetrica`, bundled and referenced automatically (version `0.0.1`).
+- **Backing Cordova plugin:** `cordova-plugin-pro-appmetrica`, bundled and referenced automatically.
 
 Mobile AppMetrica wraps **Yandex AppMetrica** - Yandex's mobile analytics, crash reporting, attribution, and revenue-tracking SDK - as a Construct 3 plugin. It lets an event sheet initialize the SDK, report custom events/errors, build user profiles, report Ecommerce/IAP/ad revenue, resolve deferred deeplinks, and query startup/diagnostic data, all without writing any native code.
 
@@ -88,7 +88,7 @@ If you uncheck **Report AppLovin Adverts** or **Report Payments**, you can still
 
 ## Conditions
 
-8 total. All except **Is initialized** are triggers (event-sheet triggers, not pollable booleans).
+10 total. All except **Is initialized** are triggers (event-sheet triggers, not pollable booleans).
 
 ### Initialization
 
@@ -112,27 +112,31 @@ If you uncheck **Report AppLovin Adverts** or **Report Payments**, you can still
 | Condition | Type | Description |
 |---|---|---|
 | **On native availability report loaded** | Trigger | Fires when **Get native availability report** resolves. |
+| **On startup params loaded** | Trigger | Fires when **Get startup params** resolves successfully; read the result with the `StartupParams` expression. |
+| **On startup params error** | Trigger | Fires when a **Get startup params** request fails; read the description with the `StartupParamsError` expression. |
 
 ---
 
 ## Expressions
 
-6 total, all return strings (JSON payloads are returned as JSON-encoded strings - parse them with Construct's JSON expressions if you need individual fields).
+8 total, all return strings (JSON payloads are returned as JSON-encoded strings - parse them with Construct's JSON expressions if you need individual fields).
 
 | Expression | Returns | Description |
 |---|---|---|
-| `EventResponse` | `string` (JSON) | The raw JSON of whichever trigger fired most recently (deeplink result, deeplink error, or native availability report) - a generic "last response" reader. |
+| `EventResponse` | `string` (JSON) | The raw JSON of whichever trigger fired most recently (deeplink result, deeplink error, startup params result, or native availability report) - a generic "last response" reader. |
 | `DeferredDeeplink` | `string` | The resolved deeplink URL, set on **On deferred deeplink loaded**. |
 | `DeferredDeeplinkParameters` | `string` (JSON) | The resolved parameters map, set on **On deferred deeplink parameters loaded**. |
 | `DeferredDeeplinkError` | `string` | The error description, set on **On deferred deeplink error** / **On deferred deeplink parameters error**. |
 | `DeferredDeeplinkErrorReferrer` | `string` | The referrer string from the same error triggers, if available. |
 | `NativeAvailabilityReport` | `string` (JSON) | The diagnostics report, set on **On native availability report loaded**. See [getNativeAvailabilityReport](./API_USAGE.md#getnativeavailabilityreport) for its shape. |
+| `StartupParams` | `string` (JSON) | The resolved startup params map, set on **On startup params loaded**. |
+| `StartupParamsError` | `string` | The error description, set on **On startup params error**. |
 
 ---
 
 ## Actions
 
-60 total, grouped into 13 categories matching the plugin's editor layout. Most Ecommerce/Revenue/Ad Revenue actions take raw JSON string parameters - for full JSON schemas and step-by-step construction tutorials, see [CONSTRUCT_PLUGIN_JSON_GUIDE.md](./CONSTRUCT_PLUGIN_JSON_GUIDE.md).
+61 total, grouped into 15 categories matching the plugin's editor layout. Most Ecommerce/Revenue/Ad Revenue actions take raw JSON string parameters - for full JSON schemas and step-by-step construction tutorials, see [CONSTRUCT_PLUGIN_JSON_GUIDE.md](./CONSTRUCT_PLUGIN_JSON_GUIDE.md).
 
 ### Initialization
 
@@ -234,6 +238,7 @@ Accumulates fields used by the plain **Report user profile** action.
 | Action | Parameters | Description |
 |---|---|---|
 | **Report ad revenue** | Ad Revenue JSON (string), API Key (string, optional) | Reports ad revenue from a specific ad network (amount is in dollars, not micros). |
+| **Report AppLovin MAX ad revenue** | Ad Info JSON (string), API Key (string, optional) | Manually reports a single AppLovin MAX ad impression from an ad info JSON payload (`adUnitId`, `networkName`, `placement`, `revenue`); one-shot with no deduplication and no AppLovin SDK involvement. |
 | **Activate AppLovin MAX ad revenue reporting** | - | Manually activates automatic AppLovin MAX ad revenue reporting (requires the AppLovin MAX Cordova plugin); only needed if **Report AppLovin Adverts** is unchecked. |
 
 ### Deferred Deeplink
@@ -262,7 +267,7 @@ Accumulates fields used by the plain **Report user profile** action.
 | Action | Parameters | Description |
 |---|---|---|
 | **Set data sending enabled** | Value (boolean, default `true`) | Enables/disables data sending to AppMetrica. |
-| **Get startup params** | Requested Keys (string) | Comma-separated list, e.g. `appmetrica_uuid, appmetrica_device_id, appmetrica_device_id_hash`. Whitespace and empty entries are ignored. |
+| **Get startup params** | Requested Keys (string) | Comma-separated list, e.g. `appmetrica_uuid, appmetrica_device_id, appmetrica_device_id_hash`. Whitespace and empty entries are ignored. Resolves via **On startup params loaded** / **On startup params error**; read the result with the `StartupParams` expression. |
 | **Get native availability report** | - | Requests a diagnostics report of which native AppMetrica features are available; resolves via **On native availability report loaded**. |
 
 ---

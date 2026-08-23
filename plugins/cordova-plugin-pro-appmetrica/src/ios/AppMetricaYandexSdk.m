@@ -770,7 +770,7 @@ static NSString *const EVENT_ON_DEFERRED_DEEPLINK_PARAMETERS_ERROR = @"onAppMetr
                     inv.selector = initSel;
                     [inv setArgument:&apiKey atIndex:2];
                     [inv invoke];
-                    // getReturnValue copies raw bytes — must use __unsafe_unretained
+                    // getReturnValue copies raw bytes - must use __unsafe_unretained
                     // to avoid ARC double-release (init methods return +1 retained).
                     __unsafe_unretained id rawValue = nil;
                     [inv getReturnValue:&rawValue];
@@ -955,7 +955,7 @@ static NSString *const EVENT_ON_DEFERRED_DEEPLINK_PARAMETERS_ERROR = @"onAppMetr
                     }
                 }
                 // NOTE: underlyingError must conform to AMAErrorRepresentable (i.e. be an
-                // AMAError), NOT an NSError — the SDK calls -identifier on nested errors,
+                // AMAError), NOT an NSError - the SDK calls -identifier on nested errors,
                 // so passing an NSError here crashes with
                 // "-[NSError identifier]: unrecognized selector".
                 // We omit it here; the NSError path below reports via reportNSError:onFailure:.
@@ -971,7 +971,7 @@ static NSString *const EVENT_ON_DEFERRED_DEEPLINK_PARAMETERS_ERROR = @"onAppMetr
             }
 
             // NSError path: reportNSError:onFailure: groups errors by domain + code.
-            // Never pass an NSError to reportError:onFailure: — that selector expects an
+            // Never pass an NSError to reportError:onFailure: - that selector expects an
             // AMAError and would raise "-[NSError identifier]: unrecognized selector".
             NSError *nsError = [self errorFromPayload:payload fallbackMessage:message];
             if ([self invokeInstanceSelector:@"reportNSError:onFailure:" target:crashes args:@[nsError, [NSNull null]]]) {
@@ -1923,7 +1923,7 @@ static NSString *const EVENT_ON_DEFERRED_DEEPLINK_PARAMETERS_ERROR = @"onAppMetr
 
     id product = [[productClass alloc] init];
 
-    // SDK 6.x: all product properties are readonly — the only way to populate
+    // SDK 6.x: all product properties are readonly - the only way to populate
     // them is the full initializer.
     product = [self invokeInstanceSelectorReturningObject:@"initWithSKU:name:categoryComponents:payload:actualPrice:originalPrice:promoCodes:"
                                                    target:product
@@ -2007,7 +2007,7 @@ static NSString *const EVENT_ON_DEFERRED_DEEPLINK_PARAMETERS_ERROR = @"onAppMetr
 
     id price = [[priceClass alloc] init];
     // SDK 6.x: initWithFiat: / initWithFiat:internalComponents: (property "fiat"
-    // is readonly — no KVC setter exists).
+    // is readonly - no KVC setter exists).
     if (amount != nil && components.count > 0) {
         price = [self invokeInstanceSelectorReturningObject:@"initWithFiat:internalComponents:" target:price args:@[amount, components]];
     }
@@ -2092,7 +2092,7 @@ static NSString *const EVENT_ON_DEFERRED_DEEPLINK_PARAMETERS_ERROR = @"onAppMetr
     NSString *identifier = [self stringFrom:jsonDict[@"identifier"] fallback:@""];
     id screen = jsonDict[@"screen"] != nil ? [self buildEcommerceScreenFromJSON:jsonDict[@"screen"]] : nil;
 
-    // SDK 6.x: readonly properties — use the full initializer.
+    // SDK 6.x: readonly properties - use the full initializer.
     id initialized = [self invokeInstanceSelectorReturningObject:@"initWithType:identifier:screen:"
                                                           target:referrer
                                                             args:@[type.length > 0 ? type : [NSNull null],
@@ -2312,7 +2312,7 @@ static NSString *const EVENT_ON_DEFERRED_DEEPLINK_PARAMETERS_ERROR = @"onAppMetr
     if (adTypeString.length > 0) {
         // Try the string first (older SDKs declare adType as NSString); the
         // 6.x SDK declares it as AMAAdType (NS_ENUM(NSUInteger)) and rejects
-        // NSString values via KVC — fall back to the raw enum number so the
+        // NSString values via KVC - fall back to the raw enum number so the
         // ad type is NOT silently dropped on iOS.
         if ([self trySetValueSafely:adTypeString key:@"adType" target:mutableAdRevenueInfo]) {
             [self debugLog:[NSString stringWithFormat:@"reportAdRevenue: adType applied as string: %@", adTypeString]];
@@ -3120,7 +3120,7 @@ static NSString *const EVENT_ON_DEFERRED_DEEPLINK_PARAMETERS_ERROR = @"onAppMetr
 
 // The 6.x SDK declares AMAAdRevenueInfo.adType as an NS_ENUM(NSUInteger)
 // (older SDKs used a plain string), so KVC rejects NSString values for it.
-// Official raw values — verified against AppMetricaAnalytics 6.2.1
+// Official raw values - verified against AppMetricaAnalytics 6.2.1
 // (AMAAdRevenueInfo.h + AdRevenue.pb-c.h):
 //   AMAAdTypeUnknown = 0, Native = 1, Banner = 2, Rewarded = 3,
 //   Interstitial = 4, Mrec = 5, Other = 6, AppOpen = 7
@@ -3151,7 +3151,7 @@ static NSString *const EVENT_ON_DEFERRED_DEEPLINK_PARAMETERS_ERROR = @"onAppMetr
     if ([key isEqualToString:@"app_open"]) {
         return @(7);
     }
-    return nil; // unknown ad type — leave the property unset
+    return nil; // unknown ad type - leave the property unset
 }
 
 - (NSString *)jsonStringFromObject:(id)object fallback:(NSString *)fallback {

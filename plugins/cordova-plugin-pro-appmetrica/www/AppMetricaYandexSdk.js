@@ -32,7 +32,7 @@ function asNumber(value, fallback) {
  * 10 isWithDataSendingEnabled
  * 11 isNativeCrashReportingEnabled
  * 12 isDebug
- * 13 customLocation — { latitude: number, longitude: number } or null/omitted for auto-detection
+ * 13 customLocation - { latitude: number, longitude: number } or null/omitted for auto-detection
  */
 exports.init = function(options, successCallback, errorCallback) {
   const opts = options || {};
@@ -223,12 +223,12 @@ exports.reportAppLovinMaxAdRevenue = function(adInfo, apiKey, successCallback, e
 // below does for purchases.
 //
 // The AppLovin MAX Cordova plugin bridge in this workspace (v2.1.0) has no
-// MaxAdRevenueListener — the adInfo carried by its window events is:
+// MaxAdRevenueListener - the adInfo carried by its window events is:
 //   { adUnitId, creativeId, networkName, placement, revenue }
 // and MAX pays revenue at impression time. For interstitials and rewarded
 // ads that moment is the Displayed event; banners/MREC have no impression
 // event in this bridge, so their auto-refresh revenue is only captured
-// when a bridge version that fires On*AdRevenuePaidEvent is used — the
+// when a bridge version that fires On*AdRevenuePaidEvent is used - the
 // hook pre-attaches those listeners regardless.
 // ---------------------------------------------------------------------------
 
@@ -325,7 +325,7 @@ function reportAppLovinAdRevenueEvent(eventName, adInfo) {
   const key = appLovinMaxAdRevenueReportKey(payload);
   const lastReported = appLovinMaxAdRevenueReported[key];
   if (lastReported !== undefined && (now - lastReported) < APPLOVIN_MAX_AD_REVENUE_DEDUPE_WINDOW_MS) {
-    return; // same impression surfaced through a second event — report once
+    return; // same impression surfaced through a second event - report once
   }
 
   for (const existingKey in appLovinMaxAdRevenueReported) {
@@ -341,17 +341,17 @@ function reportAppLovinAdRevenueEvent(eventName, adInfo) {
 /**
  * Activates automatic AppLovin MAX ad revenue reporting.
  *
- * Pure-JS hook — call it once, at any time: it only subscribes window
+ * Pure-JS hook - call it once, at any time: it only subscribes window
  * event listeners, so it may run before or after the AppLovin MAX SDK is
  * initialized. Requires the AppLovin MAX Cordova plugin to be loaded
  * (window.applovin / window.AppLovinMAX). Calling it again while already
  * active is a no-op and reports success.
  *
  * Event surface:
- *  - OnInterstitialDisplayedEvent / OnRewardedAdDisplayedEvent — the
+ *  - OnInterstitialDisplayedEvent / OnRewardedAdDisplayedEvent - the
  *    AppLovin MAX Cordova v2.1.0 bridge's impression events; MAX pays
  *    revenue for those formats at display time.
- *  - OnAdRevenuePaidEvent / On<Format>AdRevenuePaidEvent — pre-attached
+ *  - OnAdRevenuePaidEvent / On<Format>AdRevenuePaidEvent - pre-attached
  *    for bridge versions that expose MaxAdRevenueListener (banner/MREC
  *    auto-refresh impressions are only visible through these).
  * The same impression surfacing through more than one of those events is
@@ -397,7 +397,7 @@ exports.activateAppLovinMaxAdRevenueReporting = function(successCallback, errorC
 
 // ---------------------------------------------------------------------------
 // Automatic IAP revenue reporting via cordova-plugin-purchase.
-// Pure-JS hook: no native code involved — it reuses reportRevenue and
+// Pure-JS hook: no native code involved - it reuses reportRevenue and
 // reportRevenueWithValidation above with the exact field mapping the
 // cordova-plugin-purchase -> Mobile IAP (Pro) flow produces:
 //   Android: transaction.nativePurchase.receipt   -> receipt.data
@@ -486,7 +486,7 @@ function paymentRevenueFromTransaction(product, transaction) {
 
   // Transaction-level price is only set by some adapters (Braintree, IapticJS,
   // test). The Apple AppStore adapter in v13 does NOT set amountMicros/currency
-  // on transactions — on iOS the product-level pricing below is the effective
+  // on transactions - on iOS the product-level pricing below is the effective
   // price source.
   if (transaction.amountMicros != null && transaction.currency) {
     revenue.priceMicros = Math.floor(asNumber(transaction.amountMicros, 0));
@@ -496,7 +496,7 @@ function paymentRevenueFromTransaction(product, transaction) {
     revenue.currency = pricing.currency;
   } else {
     // Last resort: decimal price object. NOTE pricing.price is a LOCALIZED
-    // string (e.g. "$2.99") in cordova-plugin-purchase — only use it when it
+    // string (e.g. "$2.99") in cordova-plugin-purchase - only use it when it
     // parses to a finite number; otherwise return null so the caller skips
     // the report instead of emitting a corrupt event both natives reject.
     const priceAmount = pricing.price != null ? Number(pricing.price) : NaN;
@@ -529,7 +529,7 @@ function reportFinishedPurchaseTransaction(transaction) {
     return;
   }
 
-  // Gate 2: freshness — a re-approved transaction from a restore carries an
+  // Gate 2: freshness - a re-approved transaction from a restore carries an
   // old purchaseDate, unlike a purchase made right now.
   const purchasedAt = paymentRevenueApprovedTransactions[transactionId];
   if (purchasedAt !== null && (Date.now() - purchasedAt) > PAYMENT_REVENUE_APPROVED_WINDOW_MS) {
@@ -548,7 +548,7 @@ function reportFinishedPurchaseTransaction(transaction) {
 
     const revenue = paymentRevenueFromTransaction(product, transaction);
     if (!revenue) {
-      reportRevenueErrorLogger("No usable price for product " + (productRef && productRef.id ? productRef.id : "(unknown)") + " — skipping its IAP revenue report.");
+      reportRevenueErrorLogger("No usable price for product " + (productRef && productRef.id ? productRef.id : "(unknown)") + " - skipping its IAP revenue report.");
       return;
     }
 
@@ -609,13 +609,13 @@ function reportFinishedPurchaseTransaction(transaction) {
  *
  * Anti-duplicate gating:
  *  - only transactions approved in this session are reported (restored
- *    purchases re-fire `finished` — and on iOS even `approved` — but must
+ *    purchases re-fire `finished` - and on iOS even `approved` - but must
  *    not be counted as new revenue);
  *  - approved transactions older than 7 days at finish time are skipped
  *    (catches iOS restore re-approvals carrying an old purchaseDate);
  *  - each transaction is reported at most once.
  *
- * Pure-JS hook — call it once, at any time: the store reference is resolved
+ * Pure-JS hook - call it once, at any time: the store reference is resolved
  * lazily and listeners attach to the store singleton, so activating before or
  * after CdvPurchase.store.initialize() both work (already approved-but-unfinished
  * transactions are seeded on activation). Calling it again while active is a no-op.
@@ -702,10 +702,10 @@ exports.reportAdRevenue = function(adRevenueInJson, apiKey, successCallback, err
  * Fires window events on result (via cordova.fireWindowEvent):
  *
  * onAppMetricaDeferredDeeplinkLoaded
- *   { deeplink: string }  — fired when the deferred deeplink URL is resolved.
+ *   { deeplink: string }  - fired when the deferred deeplink URL is resolved.
  *
  * onAppMetricaDeferredDeeplinkError
- *   { description: string, referrer?: string }  — fired when the request fails.
+ *   { description: string, referrer?: string }  - fired when the request fails.
  */
 exports.requestDeferredDeeplink = function(successCallback, errorCallback) {
   exec(successCallback, errorCallback, AppMetricaYandexSdk, "requestDeferredDeeplink", []);
@@ -720,10 +720,10 @@ exports.requestDeferredDeeplink = function(successCallback, errorCallback) {
  * Fires window events on result (via cordova.fireWindowEvent):
  *
  * onAppMetricaDeferredDeeplinkParametersLoaded
- *   { parameters: object }  — fired when the parameters map is resolved.
+ *   { parameters: object }  - fired when the parameters map is resolved.
  *
  * onAppMetricaDeferredDeeplinkParametersError
- *   { description: string, referrer?: string }  — fired when the request fails.
+ *   { description: string, referrer?: string }  - fired when the request fails.
  */
 exports.requestDeferredDeeplinkParameters = function(successCallback, errorCallback) {
   exec(successCallback, errorCallback, AppMetricaYandexSdk, "requestDeferredDeeplinkParameters", []);
