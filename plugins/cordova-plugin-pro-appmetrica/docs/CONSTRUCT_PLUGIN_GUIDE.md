@@ -26,7 +26,11 @@ Yandex AppMetrica is a product owned and operated by **Yandex**. This Construct 
 | Android | AppMetrica Gradle plugin | `2.1.0` | `APPMETRICA_YANDEX_ANDROID_GRADLE_PLUGIN_VERSION` |
 | iOS | `AppMetricaAnalytics` (CocoaPod) | `~> 6.2.0` | `APPMETRICA_YANDEX_IOS_VERSION` |
 
-Android builds also automatically add `ACCESS_COARSE_LOCATION` / `ACCESS_FINE_LOCATION` permissions and an `AppMetricaYandexDeeplinkActivity` (used for deferred-deeplink attribution).
+Android builds also automatically add an `AppMetricaYandexDeeplinkActivity` (used for deferred-deeplink attribution).
+
+### Location Permissions (Android)
+
+Starting with `cordova-plugin-pro-appmetrica` `0.0.3`, this plugin **no longer** declares the Android `ACCESS_COARSE_LOCATION` / `ACCESS_FINE_LOCATION` permissions. If you enable device location tracking (**Set isLocationTracking** or **Set location tracking enabled**), also add the companion **Mobile AppMetrica (Location)** Construct 3 plugin (`Chadori_MobileAppMetricaLocation`), which adds the `cordova-plugin-pro-appmetrica-location` Cordova plugin to declare them. See [Mobile AppMetrica (Location) - Construct 3 Plugin Guide](cordova-plugin-pro-appmetrica-location/docs/CONSTRUCT_PLUGIN_GUIDE.md).
 
 ---
 
@@ -150,7 +154,7 @@ Call these **before** Initialize - they only set values used the next time Initi
 
 | Action | Parameters | Default | Description |
 |---|---|---|---|
-| **Set isLocationTracking** | Value (boolean) | `false` | Enable/disable location tracking. |
+| **Set isLocationTracking** | Value (boolean) | `false` | Enable/disable location tracking. On Android, requires the [Mobile AppMetrica (Location)](#location-permissions-android) plugin. |
 | **Set sessionTimeoutInSecs** | Value (number) | `10` | Session timeout in seconds. |
 | **Set isActivityAutoTracking** | Value (boolean) | `true` | Enable/disable automatic activity tracking. |
 | **Set isLoggingEnabled** | Value (boolean) | `false` | Enable/disable AppMetrica SDK-internal logging. |
@@ -250,6 +254,8 @@ Accumulates fields used by the plain **Report user profile** action.
 
 ### Location
 
+> **Android:** device location tracking requires the companion **Mobile AppMetrica (Location)** plugin, which declares the location permissions. **Set custom location** does not need it. See [Location Permissions (Android)](#location-permissions-android).
+
 | Action | Parameters | Description |
 |---|---|---|
 | **Set location tracking enabled** | Value (boolean, default `false`) | Enables/disables location tracking at runtime. |
@@ -276,3 +282,4 @@ Accumulates fields used by the plain **Report user profile** action.
 
 - [API_USAGE.md](./API_USAGE.md) - the underlying `AppMetricaYandexSdk` Cordova/JavaScript API, method by method.
 - [CONSTRUCT_PLUGIN_JSON_GUIDE.md](./CONSTRUCT_PLUGIN_JSON_GUIDE.md) - JSON construction reference and tutorials for every JSON-based action (Ecommerce, Revenue, Ad Revenue, User Profile).
+- [Mobile AppMetrica (Location) - Construct 3 Plugin Guide](cordova-plugin-pro-appmetrica-location/docs/CONSTRUCT_PLUGIN_GUIDE.md) - the companion plugin that adds the Android location permissions (`cordova-plugin-pro-appmetrica-location`).

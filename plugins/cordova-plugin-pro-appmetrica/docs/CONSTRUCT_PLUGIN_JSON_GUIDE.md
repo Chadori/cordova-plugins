@@ -14,7 +14,7 @@ Before calling Initialize, configure options using the **Configuration** categor
 
 | Action | Parameter | Description |
 |--------|-----------|-------------|
-| **Set isLocationTracking** | Boolean | Enable location tracking |
+| **Set isLocationTracking** | Boolean | Enable location tracking (on Android, requires the **Mobile AppMetrica (Location)** plugin) |
 | **Set sessionTimeoutInSecs** | Number | Session timeout in seconds |
 | **Set isActivityAutoTracking** | Boolean | Auto-track user activity (on by default) |
 | **Set isLoggingEnabled** | Boolean | Enable SDK internal logging |
@@ -1036,6 +1036,8 @@ No parameters. Fires the **On deferred deeplink parameters loaded** or **On defe
 ### Action: **Set location tracking enabled**
 
 > **Parameter:** Boolean. Enables or disables AppMetrica location tracking at runtime.
+>
+> **Android:** requires the companion **Mobile AppMetrica (Location)** plugin, which declares the location permissions. See [CONSTRUCT_PLUGIN_GUIDE.md → Location Permissions (Android)](CONSTRUCT_PLUGIN_GUIDE.md#location-permissions-android).
 
 ```
 true

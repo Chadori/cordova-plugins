@@ -68,6 +68,8 @@ AppMetricaYandexSdk.init(
 | `isDebug` | `boolean` | `false` | Enable verbose native debug logging |
 | `customLocation` | `{ latitude, longitude }` | - | Custom location at init time (iOS + Android) |
 
+> **Android location permissions:** since `0.0.3`, this plugin no longer declares `ACCESS_COARSE_LOCATION` / `ACCESS_FINE_LOCATION`. If you set `isLocationTracking: true` (or call [setLocationTrackingEnabled](#setlocationtrackingenabled) with `true`), also install the companion `cordova-plugin-pro-appmetrica-location` plugin, which declares them. `customLocation` does not need it.
+
 ---
 
 ## reportEvent
@@ -1073,6 +1075,8 @@ AppMetricaYandexSdk.setLocationTrackingEnabled(
 | Parameter | Type | Description |
 |---|---|---|
 | `isEnabled` | `boolean` | `true` to enable, `false` to disable |
+
+> **Android:** enabling location tracking requires the companion `cordova-plugin-pro-appmetrica-location` plugin, which declares the `ACCESS_COARSE_LOCATION` / `ACCESS_FINE_LOCATION` permissions.
 
 ---
 

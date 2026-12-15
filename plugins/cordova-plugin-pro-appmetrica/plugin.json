@@ -1,6 +1,6 @@
 {
   "name": "cordova-plugin-pro-appmetrica",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "The Cordova plugin that integrates the Yandex AppMetrica SDK for both Android and iOS.",
   "cordova": {
     "id": "cordova-plugin-pro-appmetrica",
