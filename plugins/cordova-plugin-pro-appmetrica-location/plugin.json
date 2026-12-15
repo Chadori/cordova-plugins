@@ -1,0 +1,37 @@
+{
+  "name": "cordova-plugin-pro-appmetrica-location",
+  "version": "0.0.1",
+  "description": "The Cordova plugin that adds the Android location permissions required for Yandex AppMetrica location tracking.",
+  "cordova": {
+    "id": "cordova-plugin-pro-appmetrica-location",
+    "platforms": [
+      "android"
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Chadori/Construct-Master-Collection.git"
+  },
+  "keywords": [
+    "construct-master-collection",
+    "appmetrica",
+    "sdk",
+    "yandex",
+    "location",
+    "construct-3",
+    "ecosystem:cordova",
+    "cordova-android"
+  ],
+  "engines": [
+    {
+      "name": "cordova",
+      "version": ">=6.5.0"
+    }
+  ],
+  "author": "Chadori",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/Chadori/Construct-Master-Collection/issues"
+  },
+  "homepage": "https://github.com/Chadori/Construct-Master-Collection"
+}

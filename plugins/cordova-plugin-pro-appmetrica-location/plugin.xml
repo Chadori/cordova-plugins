@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+        xmlns:android="http://schemas.android.com/apk/res/android"
+
+    id="cordova-plugin-pro-appmetrica-location" version="0.0.1">
+
+    <name>AppMetrica SDK (Location)</name>
+    <description>The Cordova plugin that adds the Android location permissions required for Yandex AppMetrica location tracking.</description>
+    <license>MIT</license>
+
+    <keywords>cordova,android,construct-master-collection,appmetrica,sdk,yandex,location,construct 3</keywords>
+    <repo>https://github.com/Chadori/Construct-Master-Collection.git</repo>
+    <issue>https://github.com/Chadori/Construct-Master-Collection/issues</issue>
+
+    <engines>
+        <engine name="cordova" version=">=6.5.0"/>
+    </engines>
+
+    <platform name="android">
+
+        <config-file target="AndroidManifest.xml" parent="/manifest">
+            <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+            <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+        </config-file>
+
+    </platform>
+</plugin>
